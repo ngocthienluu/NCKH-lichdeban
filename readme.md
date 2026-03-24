@@ -1,163 +1,279 @@
-# NCKH - Các Dự Án Khoa Học & Kỹ Thuật
+# NCKH - Research & Development Projects
 
-Repository này chứa một tập hợp các dự án liên quan đến IoT, nhúng (embedded systems) và phát triển ứng dụng với Android/iOS/Web.
+A collection of research and development projects combining IoT, embedded systems, and cross-platform applications.
 
-## 🏗️ Cấu Trúc Dự Án
+## 📁 Projects Overview
 
-### 1. **lich-de-ban** - Trạm Thời Tiết Thông Minh với Lịch
-Một thiết bị nhúng kế hợp giữa trạm thời tiết và lịch sự kiện được hiển thị trên màn hình TFT.
+### 1. **lich-de-ban** - Smart Weather Station & Calendar Device
+A comprehensive embedded system project featuring real-time weather monitoring and event calendar display.
 
-**Công nghệ sử dụng:**
-- **Phần cứng**: ESP32/Arduino
-- **Cảm biến**: DHT (nhiệt độ, độ ẩm), RTC (đồng hồ thật)
-- **Hiển thị**: TFT LCD 480x320 với LVGL (Light and Versatile Graphics Library)
-- **Kết nối**: WiFi, Firebase, API thời tiết OpenWeatherMap
-- **Khác**: EEPROM để lưu trữ cài đặt
+**Stack:**
+- **Hardware:** ESP32 Microcontroller
+- **Display:** TFT LCD 480x320 with LVGL Graphics Library
+- **Sensors:** DHT22 (Temperature/Humidity), DS3231 RTC (Real-time Clock)
+- **Connectivity:** WiFi, Firebase Cloud Database
+- **External APIs:** OpenWeatherMap REST API
+- **Storage:** EEPROM for persistent settings
 
-**Các file chính:**
-- `dht_update_rtc.ino` - Mã Arduino chính, xử lý cảm biến, WiFi, hiển thị
-- `ui/*.c` - Các thành phần giao diện người dùng (LVGL)
-  - Lịch sự kiện
-  - Thông tin thời tiết với biểu tượng
-  - Nhiệt độ, độ ẩm, vị trí
-  - Giao diện chỉnh sửa
+**Key Features:**
+- 🌡️ Real-time temperature and humidity monitoring
+- ⛅ Live weather updates with dynamic icons
+- 📅 Interactive calendar display for events
+- 🕐 Accurate RTC-based timekeeping
+- 🔥 Cloud sync via Firebase
+- 📡 WiFi-enabled IoT connectivity
 
-**Tính năng:**
-- 📊 Hiển thị dữ liệu thời tiết thực tế
-- 📅 Hiển thị lịch sự kiện
-- 🌡️ Theo dõi nhiệt độ và độ ẩm
-- 🕐 Đồng hồ RTC chính xác
-- ☁️ Cập nhật định kỳ từ API thời tiết
-- 🔥 Tích hợp Firebase để lưu trữ dữ liệu
-
----
-
-### 2. **UI/todolist** - Ứng Dụng Danh Sách Công Việc
-Ứng dụng Flutter cho phép quản lý các công việc cần làm, hỗ trợ đa nền tảng.
-
-**Công nghệ sử dụng:**
-- **Framework**: Flutter (Dart)
-- **Nền tảng hỗ trợ**: Android, iOS, Web, Linux, macOS, Windows
-- **Backend**: Firebase Realtime Database
-- **Quản lý trạng thái**: Dart/Flutter
-
-**Các file chính:**
-- `lib/` - Mã Dart chính
-- `pubspec.yaml` - Quản lý dependencies
-
-**Tính năng:**
-- ✅ Tạo, xóa, cập nhật công việc
-- 🔔 Đồng bộ dữ liệu qua Firebase
-- 📱 Giao diện đáp ứng trên mọi nền tảng
-- 💾 Lưu trữ dữ liệu đám mây
+**Folder Structure:**
+```
+lich-de-ban/
+├── dht_update_rtc.ino        # Main Arduino firmware
+├── ui.c/ui.h                 # Core LVGL UI framework
+├── ui_Screen*.c              # Screen layouts (1-3)
+├── ui_comp_*.c               # Reusable UI components (calendar, images)
+├── ui_events.h               # Event handlers
+├── ui_helpers.c              # Utility functions
+└── ui_img_*.c                # Embedded weather icon assets
+```
 
 ---
 
-## 📋 Yêu Cầu & Cài Đặt
+### 2. **UI/todolist** - Cross-Platform Task Management App
+A feature-rich Flutter application for managing daily tasks with cloud synchronization.
 
-### Cho dự án lich-de-ban (Arduino/ESP32):
-1. **Arduino IDE** hoặc **PlatformIO**
-2. **Board ESP32** được chuẩn bị
-3. **Libraries cần thiết:**
-   - LVGL
-   - TFT_eSPI
-   - WiFi
-   - RTClib
-   - DHT
-   - Firebase_ESP_Client
-   - Arduino_JSON
+**Stack:**
+- **Framework:** Flutter 3.0+
+- **Language:** Dart
+- **Backend:** Firebase Realtime Database
+- **Target Platforms:** Android, iOS, Web, Linux, macOS, Windows
 
-4. **Cài đặt WiFi**: Sửa `ssid`, `password`, `APIKEY` (OpenWeatherMap), `CityID` trong code
-5. **Firebase**: Cấu hình Firebase Realtime Database
+**Key Features:**
+- ✅ Create, read, update, and delete tasks
+- ☁️ Real-time Firebase synchronization
+- 🔄 Offline-first architecture
+- 📱 Responsive UI across all platforms
+- 🎯 Clean Material Design interface
+- 🔐 Secure cloud storage
 
-### Cho dự án todolist (Flutter):
-1. **Flutter SDK** (phiên bản 3.0 trở lên)
-2. **Dart**
-3. **IDE**: VSCode, Android Studio, hoặc Xcode (tuỳ nền tảng)
+**Platform Support:**
+| Platform | Status |
+|----------|--------|
+| Android  | ✅ Fully Supported |
+| iOS      | ✅ Fully Supported |
+| Web      | ✅ Fully Supported |
+| Windows  | ✅ Fully Supported |
+| Linux    | ✅ Fully Supported |
+| macOS    | ✅ Fully Supported |
 
-**Cài đặt:**
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Git
+- Basic command-line knowledge
+- GitHub account (for cloning)
+
+### lich-de-ban Setup
+
+**Requirements:**
+- Arduino IDE 1.8.19+ or PlatformIO
+- ESP32 Board Support Package
+- USB-to-Serial Driver
+
+**Dependencies:**
+```
+LVGL (v8.0+)
+TFT_eSPI
+WiFi
+HTTPClient
+RTClib
+DHT
+Firebase ESP Client
+Arduino_JSON
+EEPROM
+```
+
+**Installation:**
+1. Clone the repository
+2. Open `dht_update_rtc.ino` in Arduino IDE
+3. Install required libraries via Library Manager
+4. Configure WiFi credentials and API keys
+5. Select ESP32 board and COM port
+6. Upload sketch to device
+
+**Configuration:**
+Edit these in `dht_update_rtc.ino`:
+```cpp
+const char *ssid = "YOUR_SSID";
+const char *password = "YOUR_PASSWORD";
+String APIKEY = "YOUR_OPENWEATHERMAP_API_KEY";
+String CityID = "YOUR_CITY_ID";
+```
+
+### todolist Setup
+
+**Requirements:**
+- Flutter SDK (3.0 or higher)
+- Dart SDK (included with Flutter)
+- IDE: VSCode, Android Studio, or Xcode
+
+**Installation:**
 ```bash
 cd UI/todolist
 flutter pub get
 flutter run
 ```
 
----
-
-## 🚀 Sử Dụng
-
-### lich-de-ban:
-1. Tải mã lên board ESP32 sử dụng Arduino IDE
-2. Thiết bị sẽ hiển thị thời tiết, lịch, và dữ liệu cảm biến
-3. Dữ liệu được đồng bộ với Firebase
-
-### todolist:
-1. Chạy ứng dụng Flutter trên nền tảng mong muốn
-2. Tạo, sửa, xóa công việc cần làm
-3. Dữ liệu tự động lưu trên Firebase
+**Platform-Specific Setup:**
+- **Android:** Android Studio & Android SDK
+- **iOS:** Xcode & iOS Deployment Target 11.0+
+- **Web:** Chrome or Firefox
+- **Desktop:** Native development tools
 
 ---
 
-## 📂 Cấu Trúc Thư Mục
+## 📚 Technology Stack
 
+| Component | Technology |
+|-----------|-----------|
+| Firmware | Arduino C++ |
+| UI Embedded | LVGL |
+| Display Driver | TFT_eSPI |
+| Mobile/Cross-platform | Flutter/Dart |
+| Cloud Backend | Firebase |
+| IoT Protocol | WiFi + REST APIs |
+
+---
+
+## 🔌 Hardware Connections
+
+### lich-de-ban Pinout (ESP32)
 ```
-NCKH/
-├── lich-de-ban/
-│   ├── dht_update_rtc/
-│   │   ├── dht_update_rtc.ino      # Mã Arduino chính
-│   │   ├── ui.c, ui.h             # Giao diện LVGL chính
-│   │   ├── ui_comp_*.c            # Các thành phần UI (lịch, hình ảnh, v.v.)
-│   │   ├── ui_events.h            # Sự kiện giao diện
-│   │   ├── ui_helpers.c           # Hàm hỗ trợ
-│   │   └── ui_img_*.c             # Hình ảnh biệt dịch (biểu tượng thời tiết)
-│   └── README.md
-├── UI/
-│   └── todolist/                   # Ứng dụng Flutter
-│       ├── lib/                    # Mã nguồn Dart
-│       ├── pubspec.yaml            # Cấu hình Flutter
-│       └── *android, ios, web, ...*
-└── readme.md                       # File này
+DHT22 Data    → GPIO 4
+RTC SDA       → GPIO 21
+RTC SCL       → GPIO 22
+TFT CS        → GPIO 5
+TFT DC        → GPIO 2
+TFT MOSI      → GPIO 23
+TFT CLK       → GPIO 18
+TFT RST       → GPIO 12
+TFT BL        → GPIO 13
 ```
 
 ---
 
-## 🛠️ Công Nghệ Chính
+## 🔐 Security & Configuration
 
-| Dự Án | Công Nghệ |
-|-------|----------|
-| lich-de-ban | Arduino, ESP32, LVGL, Firebase |
-| todolist | Flutter, Dart, Firebase |
+### Firebase Setup
+1. Create Firebase Project at https://firebase.google.com
+2. Enable Realtime Database
+3. Configure security rules for public/private access
+4. Copy Firebase credentials to code
 
----
-
-## 📝 Ghi Chú
-
-- Các dự án sử dụng Firebase để lưu trữ và đồng bộ dữ liệu
-- API thời tiết sử dụng OpenWeatherMap API
-- Giao diện LVGL cho lich-de-ban được tối ưu cho màn hình 480x320
+### API Keys
+- **OpenWeatherMap:** Register at https://openweathermap.org/api
+- Obtain free API key (5-day forecast available)
+- Store securely in EEPROM on device
 
 ---
 
-## 👨‍💻 Tác Giả
+## 📊 Architecture Diagrams
 
-Ngọc Thiên Lưu (ngocthienluu)
+### lich-de-ban Data Flow
+```
+DHT22 → ESP32 → TFT Display
+    ↓
+OpenWeatherMap API → Firebase → Mobile App
+    ↓
+RTC (Local Time)
+```
+
+### todolist Synchronization
+```
+Local Storage ↔ Firebase → Cloud ↔ Other Devices
+```
+
+---
+
+## 🐛 Troubleshooting
+
+### lich-de-ban Issues
+
+**WiFi Connection Fails:**
+- Verify SSID and password
+- Check WiFi signal strength
+- Restart ESP32
+
+**Weather Data Not Updating:**
+- Verify API key validity
+- Check API rate limits (free tier: 60 calls/min)
+- Verify internet connectivity
+
+**Display Issues:**
+- Check TFT cable connections
+- Verify TFT_eSPI pin configuration
+- Update LVGL library
+
+### todolist Issues
+
+**Firebase Sync Not Working:**
+- Verify internet connectivity
+- Check Firebase credentials
+- Review Firebase security rules
+- Clear app cache
+
+**Build Errors:**
+```bash
+# Clean and rebuild
+flutter clean
+flutter pub get
+flutter run --verbose
+```
+
+---
+
+## 📝 Project Documentation
+
+- [lich-de-ban Details](./lich-de-ban/README.md)
+- [todolist Details](./UI/todolist/README.md)
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [LVGL API Reference](https://docs.lvgl.io/)
+- [Flutter Documentation](https://flutter.dev/docs)
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
 ---
 
 ## 📄 License
 
-MIT License
+This project is licensed under the MIT License - see LICENSE file for details.
 
 ---
 
-## 📚 Tài Liệu Tham Khảo
+## 👨‍💻 Authors
 
-- [LVGL Documentation](https://docs.lvgl.io/)
-- [Flutter Documentation](https://flutter.dev/docs)
-- [Arduino Documentation](https://www.arduino.cc/reference/)
-- [Firebase Documentation](https://firebase.google.com/docs)
-- [OpenWeatherMap API](https://openweathermap.org/api)
+- **Ngọc Thiên Lưu** (ngocthienluu)
+- Contributors welcome!
 
 ---
 
-**Cập nhật lần cuối:** 2026-03-24
+## 📞 Support
+
+For issues, questions, or suggestions:
+- Open GitHub Issues
+- Check existing documentation
+- Review troubleshooting guides
+
+---
+
+**Last Updated:** March 24, 2026  
+**Project Status:** Active Development 🚀
